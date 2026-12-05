@@ -31,7 +31,7 @@ publish = false
 deltalake = { package = "deltalake-core", version = "=1.1.4", default-features = false, features = ["rustls", "datafusion"] }
 object_store = { version = "0.13.2", features = ["aws", "fs"] }
 arrow = { version = "59.3.2" }
-parquet = { version = "59.3.2", features = ["async", "object_store"] }
+parquet = { version = "59.3.3", features = ["async", "object_store"] }
 datafusion = { version = "55.2.0", default-features = false }
 tantivy = { version = "0.27.0" }
 # Behind moraine's `fts` feature: tantivy's `OwnedBytes` needs the trait to serve sections of a

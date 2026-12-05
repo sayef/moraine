@@ -12,6 +12,8 @@ All notable changes to this project are documented here. The format follows
   on `morainedb` can take patch and security releases of shared crates. delta-rs stays pinned
   exactly; usearch and turbovec take tilde requirements because their index formats are stored.
   The minimum `url` is 2.5.9, which fixes the stack overflow in `Url::origin()` on nested `blob:` URLs.
+- The minimum `parquet` is 59.3.3, which no longer writes bloom filters in plaintext in encrypted
+  Parquet files. moraine does not write encrypted files, so its tables were not affected.
 
 ## [0.1.0-beta.2](https://github.com/sayef/moraine/compare/v0.1.0-beta.1...v0.1.0-beta.2) - 2026-11-19
 
