@@ -69,8 +69,11 @@ const FILE_CACHE: usize = 4 << 20;
 const SIDECARS: u64 = 16 << 20;
 const OPEN: (usize, usize) = (16, 8 << 20);
 const FTS: usize = 8 << 20;
-/// Heap the process may hold beyond its warm-up peak once the caches are full.
-const MARGIN: usize = 24 << 20;
+/// Heap the process may hold beyond its warm-up peak: every cache filled to its limit, plus a
+/// fixed allowance for buffers in flight. The caches keep filling well after the warm-up (a run
+/// peaked at 31 MiB with every cache inside its limit), so a margin below their combined limits
+/// fails runs that are bounded. A leak still grows past this bound over the run.
+const MARGIN: usize = FILE_CACHE + SIDECARS as usize + OPEN.1 + FTS + (8 << 20);
 
 fn schema() -> Arc<Schema> {
     let mut f: Vec<Field> = moraine_testkit::text::schema()
