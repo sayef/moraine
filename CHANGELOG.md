@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0-beta.3](https://github.com/sayef/moraine/compare/v0.1.0-beta.2...v0.1.0-beta.3) - 2026-12-05
 
 ### Changed
 
